@@ -1,0 +1,249 @@
+/* ==========================================================================
+   RailPulse AI — Digital Twin Canvas & Track Layout Styling
+   ========================================================================== */
+
+.digital-twin-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0a1020 0%, #060913 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.canvas-container:active {
+  cursor: grabbing;
+}
+
+#digitalTwinCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Floating HUD Controls */
+.canvas-hud-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 4px 6px;
+  z-index: 15;
+  box-shadow: var(--shadow-sm);
+}
+
+.hud-tool-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.hud-tool-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-tool-btn.active {
+  background: rgba(0, 229, 255, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+}
+
+.hud-separator {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  margin: 0 2px;
+}
+
+/* Track Legend Overlay */
+.track-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.72rem;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+
+.legend-color-box {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend-color-box.high-speed { background: #00e5ff; box-shadow: 0 0 6px #00e5ff; }
+.legend-color-box.express { background: #9d4edd; box-shadow: 0 0 6px #9d4edd; }
+.legend-color-box.freight { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+.legend-color-box.suburban { background: #10b981; box-shadow: 0 0 6px #10b981; }
+.legend-color-box.braking-envelope { 
+  background: rgba(0, 229, 255, 0.2); 
+  border: 1px dashed #00e5ff;
+}
+
+/* Active Train Inspector Floating Card */
+.train-inspector-card {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 270px;
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-focus);
+  border-radius: 8px;
+  padding: 12px;
+  z-index: 15;
+  box-shadow: var(--shadow-md), var(--shadow-glow-cyan);
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.inspector-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.inspector-train-name {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inspector-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+}
+.inspector-close-btn:hover {
+  color: #fff;
+}
+
+.inspector-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.inspector-stat-item {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+
+.inspector-stat-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.inspector-stat-value {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.inspector-advisory-box {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(157, 78, 221, 0.1));
+  border: 1px solid var(--accent-cyan);
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 0.72rem;
+}
+
+.advisory-title {
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inspector-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.inspector-btn {
+  flex: 1;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.inspector-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-cyan);
+}
+
+.inspector-btn.danger {
+  color: var(--signal-red);
+  border-color: rgba(255, 51, 102, 0.4);
+}
+.inspector-btn.danger:hover {
+  background: rgba(255, 51, 102, 0.2);
+}

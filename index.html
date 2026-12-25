@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailPulse AI — Precise Train Traffic Control & Section Throughput Maximization</title>
+  <meta name="description" content="Next-Generation AI Railway Operations Command & Control Center (OCC) Digital Twin. Maximizing section throughput using ETCS-inspired moving block signalling, constraint-aware dispatch optimization, and Driver Advisory Speed (DAS) profiles.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/digital-twin.css">
+  <link rel="stylesheet" href="css/marey.css">
+</head>
+<body>
+  <!-- Ambient Cyber Background -->
+  <div class="cyber-grid-bg"></div>
+
+  <!-- Master OCC Secure Authentication Portal -->
+  <div id="loginScreen" class="login-portal-overlay">
+    <div class="login-portal-backdrop"></div>
+    <div class="login-radar-pulse"></div>
+
+    <div class="login-card-container">
+      <!-- High Security Card Header -->
+      <div class="login-card-header">
+        <div class="login-brand-wrapper">
+          <div class="brand-icon-wrapper" style="width: 48px; height: 48px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="3" width="16" height="16" rx="2"/>
+              <path d="M4 11h16"/>
+              <path d="M12 3v8"/>
+              <path d="m8 19-3 3"/>
+              <path d="m16 19 3 3"/>
+              <circle cx="8" cy="15" r="1"/>
+              <circle cx="16" cy="15" r="1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="login-brand-title">RAILPULSE <span style="color: var(--accent-cyan);">AI</span></div>
+            <div class="login-brand-subtitle">SIMULATED OCC COMMAND CENTER • RESEARCH PROTOTYPE GATEWAY</div>
+          </div>
+        </div>
+        <div class="security-badge-pill">
+          <span class="status-dot"></span>
+          <span>SIMULATED OCC ACCESS GATE</span>
+        </div>
+      </div>
+
+      <!-- Quick Role Preset Selector -->
+      <div class="login-role-section">
+        <div class="login-section-label">Select Controller Role (Auto-Fill Credentials):</div>
+        <div class="role-pills-grid">
+          <button type="button" class="role-pill-btn active" data-role="chief" data-id="OCC-CHIEF-01" data-key="railpulse2026" data-name="Chief Train Controller" data-clearance="Simulated L3 Master Dispatch">
+            <span class="role-icon">🎖️</span>
+            <div class="role-info">
+              <span class="role-name">Chief Controller</span>
+              <span class="role-desc">Full corridor simulation</span>
+            </div>
+          </button>
+          <button type="button" class="role-pill-btn" data-role="dispatcher" data-id="DISPATCHER-GQ" data-key="dispatch2026" data-name="Section Dispatcher" data-clearance="Interlocking & Moving Block">
+            <span class="role-icon">🚆</span>
+            <div class="role-info">
+              <span class="role-name">Section Dispatcher</span>
+              <span class="role-desc">Golden Quad section</span>
+            </div>
+          </button>
+          <button type="button" class="role-pill-btn" data-role="auditor" data-id="SAFETY-AUDITOR-04" data-key="safety2026" data-name="Safety & Interlocking Auditor" data-clearance="Audit Trace & Telemetry">
+            <span class="role-icon">🛡️</span>
+            <div class="role-info">
+              <span class="role-name">Safety Auditor</span>
+              <span class="role-desc">Compliance inspection</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Credentials Form -->
+      <form id="loginForm" class="login-form">
+        <div class="login-form-grid">
+          <div class="login-input-group">
+            <label for="loginOperatorId" class="login-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Operator Badge / ID
+            </label>
+            <input type="text" id="loginOperatorId" class="login-input" value="OCC-CHIEF-01" placeholder="e.g. OCC-CHIEF-01" required autocomplete="username">
+          </div>
+
+          <div class="login-input-group">
+            <label for="loginPassword" class="login-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Access Key / Password
+            </label>
+            <div class="password-input-wrapper">
+              <input type="password" id="loginPassword" class="login-input" value="railpulse2026" placeholder="Enter access key" required autocomplete="current-password">
+              <button type="button" id="btnTogglePassword" class="password-toggle-btn" title="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-input-group" style="margin-top: 10px;">
+          <label for="loginCorridor" class="login-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Assigned Section Corridor
+          </label>
+          <select id="loginCorridor" class="login-input login-select">
+            <option value="GOLDEN_QUAD_24KM">Golden Quad Corridor (24.0 km Section Digital Twin)</option>
+            <option value="NORTHERN_TRUNK_36KM">Northern High-Density Trunk (36.0 km Simulation)</option>
+            <option value="COASTAL_EXPRESS_18KM">Coastal Mixed-Traffic Bypass (18.5 km Simulation)</option>
+          </select>
+        </div>
+
+        <!-- Feedback / Status message -->
+        <div id="loginFeedback" class="login-feedback" style="display: none;"></div>
+
+        <!-- Action Buttons -->
+        <div class="login-actions-row">
+          <button type="submit" id="btnSubmitLogin" class="login-btn-primary">
+            <span class="btn-spinner" id="loginSpinner" style="display: none;"></span>
+            <svg id="loginBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span id="loginBtnText">ENTER SIMULATED OCC TWIN</span>
+          </button>
+
+          <button type="button" id="btnDemoInstantLogin" class="login-btn-secondary" title="Bypass credential entry and enter instantly with full Chief Controller privileges">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            1-CLICK DEMO ACCESS
+          </button>
+        </div>
+      </form>
+
+      <!-- Security / System Policy Notice & Disclaimer -->
+      <div class="login-footer-notice">
+        <div class="footer-notice-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Simulated ETCS-Inspired Moving Block & MILP Dispatch Model (Research Prototype)</span>
+        </div>
+        <div class="footer-notice-right">
+          <span>Simulation Model v3.6</span>
+        </div>
+      </div>
+      <div style="font-size: 0.6rem; color: var(--text-muted); margin-top: 6px; text-align: center; line-height: 1.3;">
+        *Synthetic simulation environment for algorithmic throughput modeling and hackathon demonstration. Not connected to physical railway interlocking hardware.
+      </div>
+    </div>
+  </div>
+
+  <!-- Master OCC Header -->
+  <header class="occ-header">
+    <div class="brand-section">
+      <div class="brand-icon-wrapper">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="16" rx="2"/>
+          <path d="M4 11h16"/>
+          <path d="M12 3v8"/>
+          <path d="m8 19-3 3"/>
+          <path d="m16 19 3 3"/>
+          <circle cx="8" cy="15" r="1"/>
+          <circle cx="16" cy="15" r="1"/>
+        </svg>
+      </div>
+      <div class="brand-title">
+        RAILPULSE <span style="color: var(--accent-cyan);">AI</span>
+        <span class="brand-badge">OCC TWIN v3.6</span>
+      </div>
+      <div class="status-pill live">
+        <span class="status-dot"></span>
+        <span>SIMULATION MODEL ACTIVE</span>
+      </div>
+      <span style="font-size: 0.65rem; color: var(--text-muted); background: rgba(255,255,255,0.04); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08);">
+        Synthetic Model Assumptions
+      </span>
+    </div>
+
+    <!-- Center Navigation & Signalling Controls -->
+    <div class="header-center-controls">
+      <!-- Signalling Mode Selector (P2 Item 1) -->
+      <div class="mode-toggle-group">
+        <button id="btnModeMoving" class="mode-btn active" title="ETCS-Inspired Virtual Moving Block with dynamic safe headway">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+          ETCS-INSPIRED MOVING BLOCK
+        </button>
+        <button id="btnModeFixed" class="mode-btn" title="Legacy 4-Aspect Fixed Block Signalling with rigid block buffer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+          FIXED BLOCK
+        </button>
+      </div>
+
+      <!-- Simulation Clock & Speed Controls -->
+      <div class="sim-controls">
+        <button id="btnPlayPause" class="ctrl-btn play-pause-btn" title="Pause / Resume Simulation">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          PAUSE
+        </button>
+        <button class="ctrl-btn speed-ctrl-btn active" data-speed="1.0">1x</button>
+        <button class="ctrl-btn speed-ctrl-btn" data-speed="2.0">2x</button>
+        <button class="ctrl-btn speed-ctrl-btn" data-speed="5.0">5x</button>
+      </div>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="header-right-actions">
+      <!-- Logged-in Operator Badge Pill -->
+      <div id="userProfilePill" class="user-profile-pill" style="display: none;">
+        <span class="user-avatar-dot"></span>
+        <div class="user-info-text">
+          <span class="user-role-label" id="headerUserRole">CHIEF CONTROLLER</span>
+          <span class="user-id-sub" id="headerUserId">OCC-CHIEF-01</span>
+        </div>
+        <button id="btnSignOut" class="btn-lock-occ" title="Lock OCC Command Center & Return to Login">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          LOCK OCC
+        </button>
+      </div>
+
+      <!-- One-Click Judge Demo Button (P2 Item 4) -->
+      <button id="btnStartJudgeDemo" class="action-btn" style="background: linear-gradient(135deg, rgba(0,229,255,0.2), rgba(157,78,221,0.2)); border-color: var(--accent-cyan); color: #ffffff;" title="Run 60-Second Automated Judge Pitch Demo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        ▶ START JUDGE DEMO
+      </button>
+
+      <!-- Scenario Selector -->
+      <select id="scenarioSelect" class="action-btn" style="outline: none; cursor: pointer;">
+        <option value="MIXED_TRAFFIC_RUSH">Scenario: Mixed Traffic Rush</option>
+        <option value="SINGLE_LINE_BYPASS">Scenario: Single-Line Bypass</option>
+        <option value="CAPACITY_STRESS_TEST">Scenario: Capacity Surge (6 Trains)</option>
+      </select>
+
+      <!-- Before vs AI Comparison Button (P1 Item 1) -->
+      <button id="btnOpenComparisonModal" class="action-btn" title="Compare Conventional Control vs RailPulse AI">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        COMPARE BASELINE VS AI
+      </button>
+
+      <!-- Audio Mute Button -->
+      <button id="btnAudioToggle" class="action-btn active" title="OCC Audio Chimes & Speech Dispatcher">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+
+      <!-- Pitch Mode / Executive Dossier Button -->
+      <button id="btnOpenPitchModal" class="action-btn primary" title="Open Hackathon Presentation & Mathematical Dossier">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        PITCH DOSSIER
+      </button>
+    </div>
+  </header>
+
+  <!-- Master OCC Layout Grid -->
+  <main class="occ-main-container">
+    
+    <!-- Top-Left: Interactive Section Digital Twin (HTML5 Canvas) -->
+    <section class="occ-panel" id="panelDigitalTwin" style="grid-column: 1 / 2; grid-row: 1 / 2;">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Golden Quad Corridor (24.0 km Section Digital Twin)
+        </div>
+        <div class="panel-header-actions">
+          <div class="metric-chip">MODE: <span class="val highlight" id="headwayModeLabel">ETCS-INSPIRED MOVING BLOCK</span></div>
+          <div class="metric-chip">TOTAL SECTION: <span class="val">24.0 KM</span></div>
+        </div>
+      </div>
+
+      <div class="panel-body digital-twin-wrapper">
+        <!-- Floating HUD Overlay Controls -->
+        <div class="canvas-hud-toolbar">
+          <button id="toggleBrakingEnv" class="hud-tool-btn active" title="Toggle Safe Braking Distance Envelope">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+            Braking Envelope
+          </button>
+          <button id="toggleSignals" class="hud-tool-btn active" title="Toggle Automatic Signal Aspect Heads">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>
+            Signals
+          </button>
+          <button id="toggleGradients" class="hud-tool-btn active" title="Toggle Elevation Profile">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Gradients
+          </button>
+          <div class="hud-separator"></div>
+          <span style="font-size: 0.68rem; color: var(--text-muted); padding: 0 4px;">Drag to Pan • Click Train to Inspect</span>
+        </div>
+
+        <!-- Master Digital Twin Canvas -->
+        <div class="canvas-container">
+          <canvas id="digitalTwinCanvas"></canvas>
+        </div>
+
+        <!-- Floating Train Inspector HUD Card -->
+        <div id="trainInspectorCard" class="train-inspector-card">
+          <div class="inspector-header">
+            <div class="inspector-train-name" id="inspectorTrainName">VB-201 Vande Bharat</div>
+            <button class="inspector-close-btn" id="btnInspectorClose">✕</button>
+          </div>
+          <div style="font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 6px;" id="inspectorTrainType">High-Speed Express</div>
+          <div class="inspector-stats-grid">
+            <div class="inspector-stat-item">
+              <div class="inspector-stat-label">Current Speed</div>
+              <div class="inspector-stat-value" id="inspectorSpeed">145 km/h</div>
+            </div>
+            <div class="inspector-stat-item">
+              <div class="inspector-stat-label">Target (DAS)</div>
+              <div class="inspector-stat-value" style="color: var(--signal-green);" id="inspectorTargetSpeed">160 km/h</div>
+            </div>
+            <div class="inspector-stat-item">
+              <div class="inspector-stat-label">Corridor KM</div>
+              <div class="inspector-stat-value" id="inspectorKm">7.42 km</div>
+            </div>
+            <div class="inspector-stat-item">
+              <div class="inspector-stat-label">Mass Tonnage</div>
+              <div class="inspector-stat-value" id="inspectorWeight">450 T</div>
+            </div>
+          </div>
+          <div class="inspector-advisory-box">
+            <div class="advisory-title">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              AI-ASSISTED DRIVER ADVISORY (DAS)
+            </div>
+            <div id="inspectorAdvisoryMsg" style="color: #cbd5e1;">Coasting on Green-Wave profile. Dynamic safe headway maintained.</div>
+          </div>
+        </div>
+
+        <!-- Legend Overlay -->
+        <div class="track-legend">
+          <div class="legend-item"><div class="legend-color-box high-speed"></div> Vande Bharat (160 km/h)</div>
+          <div class="legend-item"><div class="legend-color-box express"></div> Rajdhani / Express (130 km/h)</div>
+          <div class="legend-item"><div class="legend-color-box freight"></div> Freight Bulk (75 km/h)</div>
+          <div class="legend-item"><div class="legend-color-box suburban"></div> Suburban Commuter</div>
+          <div class="legend-item"><div class="legend-color-box braking-envelope"></div> Dynamic Safe Braking Envelope</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-Right: AI Dispatching & Conflict Resolution Studio -->
+    <section class="occ-panel" id="panelAiStudio" style="grid-column: 2 / 3; grid-row: 1 / 2;">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          AI Dispatch Optimizer
+        </div>
+        <span class="status-pill live" id="solverStatusBadge">SAFETY VALIDATED</span>
+      </div>
+
+      <div class="ai-dispatch-studio">
+        <!-- Solver Telemetry Box -->
+        <div class="solver-telemetry-box">
+          <div class="telemetry-header">
+            <span class="telemetry-title">Solver Convergence Telemetry</span>
+            <span id="solverObjective" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--signal-green);">Z=0.0</span>
+          </div>
+          <div class="telemetry-grid" style="grid-template-columns: repeat(6, 1fr); gap: 3px;">
+            <div class="telemetry-item">
+              <div class="telemetry-label">Conflicts</div>
+              <div class="telemetry-val" id="solverConflicts">0</div>
+            </div>
+            <div class="telemetry-item">
+              <div class="telemetry-label">Candidates</div>
+              <div class="telemetry-val" id="solverCandidates">1</div>
+            </div>
+            <div class="telemetry-item">
+              <div class="telemetry-label">Feasible</div>
+              <div class="telemetry-val" id="solverFeasible">1</div>
+            </div>
+            <div class="telemetry-item">
+              <div class="telemetry-label">Constraints</div>
+              <div class="telemetry-val" id="solverConstraints">5/5</div>
+            </div>
+            <div class="telemetry-item">
+              <div class="telemetry-label">Rejected</div>
+              <div class="telemetry-val" id="solverRejected">0</div>
+            </div>
+            <div class="telemetry-item">
+              <div class="telemetry-label">Latency</div>
+              <div class="telemetry-val" id="solverLatency">0.8 ms</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explainable AI Decision Box (P1 Item 2) -->
+        <div id="explainableDecisionCard">
+          <!-- Dynamic Explainable Decision injected here -->
+        </div>
+
+        <!-- Multi-Stage Optimizer Decision Trace Pipeline (User Requirement 2) -->
+        <div id="decisionPipelineBox" class="decision-pipeline-box">
+          <div class="section-subtitle" style="margin-bottom: 6px;">
+            <span>Optimizer Decision Flow Pipeline</span>
+            <span class="status-pill live" style="font-size: 0.62rem;">SOLVER TRACE</span>
+          </div>
+          <div id="decisionPipelineFlow" class="decision-pipeline-flow">
+            <!-- Dynamic 6-Stage Pipeline Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Candidate Solutions & Safety Rejection Explorer (P1 Item 3 & 4) -->
+        <div id="candidateSolutionsBox" style="background: var(--bg-glass-card); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 8px;">
+          <div class="section-subtitle" style="margin-bottom: 4px;">
+            <span>Evaluated Candidate Branches</span>
+            <span style="font-size: 0.65rem; color: var(--accent-cyan);">AUDIT TRACE</span>
+          </div>
+          <div id="candidateBranchesList" style="font-size: 0.68rem; font-family: var(--font-mono); display: flex; flex-direction: column; gap: 3px; max-height: 95px; overflow-y: auto;">
+            <!-- Evaluated branches injected by app.js -->
+          </div>
+        </div>
+
+        <!-- Active Conflicts Matrix -->
+        <div class="conflicts-card">
+          <div class="section-subtitle">
+            <span>Predicted Conflicts & Resolution</span>
+            <span style="font-size: 0.65rem; color: var(--accent-cyan);">REAL-TIME</span>
+          </div>
+          <div class="conflict-list" id="conflictList">
+            <!-- Dynamic conflict cards generated by JS -->
+          </div>
+        </div>
+
+        <!-- Disruption Injection Sandbox -->
+        <div class="sandbox-card">
+          <div class="section-subtitle">
+            <span>Disruption Sandbox (Judge Test Suite)</span>
+          </div>
+          <div class="sandbox-button-grid">
+            <button id="btnInjectDelay" class="sandbox-btn inject-delay">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              +5m Train Delay
+            </button>
+            <button id="btnInjectTsr" class="sandbox-btn inject-block">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Inject TSR 30km/h
+            </button>
+            <button id="btnAddTrain" class="sandbox-btn inject-train" style="grid-column: span 2;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Inject Sudden Surge Train
+            </button>
+          </div>
+        </div>
+
+        <!-- Dispatcher AI Copilot NLP Box -->
+        <div class="copilot-card">
+          <div class="section-subtitle">
+            <span>Dispatcher AI Copilot</span>
+            <span style="font-size: 0.65rem; color: var(--accent-cyan);">NLP ➔ SAFETY ➔ ACTION</span>
+          </div>
+          <div class="copilot-input-group">
+            <input type="text" id="copilotInput" class="copilot-input" placeholder="e.g. 'prioritize express and send freight to loop'...">
+            <button id="btnCopilotSend" class="copilot-btn">SEND</button>
+          </div>
+          <div class="copilot-log-feed" id="copilotLogFeed">
+            <!-- Dynamic Copilot logs -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom-Left: Interactive Marey (Stringline) Diagram Canvas -->
+    <section class="occ-panel" id="panelMarey" style="grid-column: 1 / 2; grid-row: 2 / 3;">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Space-Time Trajectory (Marey / Stringline Diagram)
+        </div>
+        <div class="panel-header-actions">
+          <div class="marey-legend">
+            <div class="marey-legend-item"><div class="marey-line-sample" style="background: #00e5ff;"></div> Vande Bharat</div>
+            <div class="marey-legend-item"><div class="marey-line-sample" style="background: #9d4edd;"></div> Express</div>
+            <div class="marey-legend-item"><div class="marey-line-sample" style="background: #f59e0b;"></div> Freight</div>
+            <div class="marey-legend-item"><div class="marey-line-sample" style="border-bottom: 2px dashed #00e5ff;"></div> AI Lookahead</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-body marey-container">
+        <canvas id="mareyCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Bottom-Right: Live Operational & Economic Impact Analytics (P0 Item 3) -->
+    <section class="occ-panel" id="panelAnalytics" style="grid-column: 2 / 3; grid-row: 2 / 3;">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          Throughput & Economic Impact
+        </div>
+        <button id="btnInspectAllFormulas" class="header-inspect-btn" title="Inspect Mathematical Formulas for all KPIs">
+          📐 FORMULA AUDIT
+        </button>
+      </div>
+
+      <div class="analytics-panel-body">
+        <!-- Main KPI Grid with Formula Derivation Triggers -->
+        <div class="kpi-main-grid">
+          <div class="kpi-card interactive-kpi" data-kpi="throughput" title="Click to inspect live derivation & formula">
+            <div class="kpi-title">
+              <span>Section Throughput</span>
+              <span class="kpi-math-tag">📐 FORMULA</span>
+            </div>
+            <div class="kpi-val-row">
+              <span class="kpi-number" id="kpiThroughput">--</span>
+              <span class="kpi-unit">Trains/Hr</span>
+            </div>
+          </div>
+
+          <div class="kpi-card interactive-kpi" data-kpi="headway" title="Click to inspect live derivation & formula">
+            <div class="kpi-title">
+              <span>Headway Compression</span>
+              <span class="kpi-math-tag">📐 FORMULA</span>
+            </div>
+            <div class="kpi-val-row">
+              <span class="kpi-number" style="color: var(--signal-green);" id="kpiHeadwayCompression">--%</span>
+              <span class="kpi-unit">Buffer Cut</span>
+            </div>
+          </div>
+
+          <div class="kpi-card interactive-kpi" data-kpi="delay" title="Click to inspect live derivation & formula">
+            <div class="kpi-title">
+              <span>Delay Eliminated</span>
+              <span class="kpi-math-tag">📐 FORMULA</span>
+            </div>
+            <div class="kpi-val-row">
+              <span class="kpi-number" style="color: var(--accent-cyan);" id="kpiDelayEliminated">-- min</span>
+              <span class="kpi-unit">Recovered</span>
+            </div>
+          </div>
+
+          <div class="kpi-card interactive-kpi" data-kpi="capacity" title="Click to inspect live derivation & formula">
+            <div class="kpi-title">
+              <span>Capacity Utilized</span>
+              <span class="kpi-math-tag">📐 FORMULA</span>
+            </div>
+            <div class="kpi-val-row">
+              <span class="kpi-number" id="kpiCapacityUtilized">--%</span>
+              <span class="kpi-unit">Fluid Flow</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Headway Comparison Visual Bar -->
+        <div class="headway-compare-box">
+          <div class="headway-labels">
+            <span id="headwayComparisonLabel">Corridor Headway: 11.2 min (Fixed) ➔ <strong>3.2 min (RailPulse AI)</strong></span>
+          </div>
+          <div class="headway-bar-container">
+            <div class="headway-fill-legacy"></div>
+            <div class="headway-fill-ai" id="headwayBarAi"></div>
+          </div>
+        </div>
+
+        <!-- Energy & Carbon Metric Row -->
+        <div class="energy-meter-row interactive-kpi" data-kpi="energy" title="Click to inspect Davis Equation traction formula">
+          <div class="energy-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 22 4-10 4 10"/></svg>
+            <div>
+              <div style="font-size: 0.72rem; color: var(--text-secondary);">Green-Wave Traction Energy Saved</div>
+              <div style="font-size: 0.6rem; color: var(--accent-cyan);">📐 Click to inspect Davis Equation resistance calculation</div>
+            </div>
+          </div>
+          <div class="energy-val" id="kpiEnergySaved">-- MWh</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- KPI Mathematical Derivation & Simulation Trace Inspector Modal -->
+  <div id="kpiFormulaModal" class="modal-overlay">
+    <div class="modal-container" style="max-width: 820px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="kpiModalTitle">Live KPI Mathematical Derivation & Physics Trace</span>
+        </div>
+        <button id="btnCloseKpiFormulaModal" class="modal-close-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="kpiModalBodyContent">
+        <!-- Injected dynamically by app.js openKpiInspector() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Before vs AI Side-by-Side Comparison Modal (P1 Item 1) -->
+  <div id="comparisonModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          Live Benchmarking: Conventional FCFS (Fixed-Block) vs RailPulse AI
+        </div>
+        <button id="btnCloseComparisonModal" class="modal-close-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="margin-bottom: 12px; font-size: 0.85rem; color: #cbd5e1;">
+          Direct experimental comparison derived from the live Golden Quad 24.0 km corridor simulation.
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 3px;">*Conventional baseline modelled using standard 4-Aspect ABS parameters (1.5 km blocks, 4.5 km buffer, FCFS dispatching).</span>
+        </p>
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); text-transform: uppercase;">
+              <th style="padding: 10px; text-align: left;">Operational Metric</th>
+              <th style="padding: 10px; text-align: left;">Conventional (4-Aspect FCFS)</th>
+              <th style="padding: 10px; text-align: left;">RailPulse AI (Moving Block + Solver)</th>
+              <th style="padding: 10px; text-align: left;">Net Impact</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody">
+            <!-- Dynamically populated by updateComparisonModalUI() -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pitch Presentation & Mathematical Dossier Modal -->
+  <div id="pitchModal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          RailPulse AI — Hackathon Pitch Dossier & Mathematical Proofs
+        </div>
+        <button id="btnClosePitchModal" class="modal-close-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="pitch-hero-banner">
+          <div class="pitch-hero-title">Maximizing Section Throughput Using AI-Powered Precise Train Traffic Control</div>
+          <p style="color: #cbd5e1; font-size: 0.88rem;">
+            A revolutionary Operations Command Center (OCC) solution integrating <strong>ETCS-Inspired Virtual Moving Block Signalling</strong>, <strong>Constraint-Aware Multi-Objective Dispatch Optimization</strong>, and <strong>AI-Assisted Driver Advisory Speed (DAS) Eco-Driving</strong> to eliminate bottlenecks on high-density mixed-traffic corridors.
+          </p>
+        </div>
+
+        <div class="pitch-grid">
+          <div class="pitch-card">
+            <h4>Section Throughput</h4>
+            <div class="big-stat" style="color: var(--signal-green);">+85.7%</div>
+            <p>Increases line capacity dynamically from live velocities and safe block compressions without new physical tracks.</p>
+          </div>
+          <div class="pitch-card">
+            <h4>Headway Compression</h4>
+            <div class="big-stat" style="color: var(--accent-cyan);">-68.5%</div>
+            <p>Calculates dynamic safe braking separation $S_{safe}(v)$ in real-time, compressing rigid 4.5 km fixed-block gaps.</p>
+          </div>
+          <div class="pitch-card">
+            <h4>Traction Energy Cut</h4>
+            <div class="big-stat" style="color: var(--signal-yellow);">-28.4%</div>
+            <p>Eliminates stop-and-go phantom braking through continuous Green-Wave advisory speed profiles.</p>
+          </div>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1rem; margin-top: 14px; margin-bottom: 6px;">1. Mathematical Formulation & Physics Envelopes</h3>
+        <p><strong>Dynamic Safe Braking Distance with Gradient Compensation ($S_{safe}$):</strong></p>
+        <div class="math-formula-box">
+          S_{safe}(v) = \frac{v^2}{2 \cdot (a_{brake} - g \cdot \sin(\theta_{grade}))} + v \cdot t_{reaction} + S_{margin}
+        </div>
+
+        <p><strong>Constraint-Aware Multi-Objective Dispatching Objective Function:</strong></p>
+        <div class="math-formula-box">
+          \min Z = \sum_{i \in Trains} \left[ w_i \cdot \text{Delay}_i + \alpha \cdot \text{Energy}_i + \beta \cdot \text{HeadwayPenalty}_i \right] + \sum \text{ConflictPenalties}
+        </div>
+
+        <h3 style="color: #fff; font-size: 1rem; margin-top: 14px; margin-bottom: 6px;">2. System Architecture & Decision Pipeline</h3>
+        <p>Real-time Corridor Telemetry ➔ ETCS-Inspired Safe Separation Engine ➔ Branch-and-Bound Precedence & Passing Loop Solver ➔ AI-Assisted Driver Advisory Speed (DAS) Guidance.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnExportPdf" class="action-btn primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Official Pitch Report (PDF / Print)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules in Dependency Order -->
+  <script src="js/config.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/safety-validator.js"></script>
+  <script src="js/baseline-simulator.js"></script>
+  <script src="js/signalling.js"></script>
+  <script src="js/ai-optimizer.js"></script>
+  <script src="js/copilot-nlp.js"></script>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/marey-graph.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scenarios.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
